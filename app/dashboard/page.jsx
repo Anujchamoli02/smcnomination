@@ -4,6 +4,8 @@ import DashBoardForm from "../components/DashBoardForm";
 import { getAllNomination } from "../actions/nomination";
 import LogoutButton from "../components/LogoutButton";
 
+export const dynamic = "force-dynamic";
+
 export default async function NominationsPage() {
   const nominations = await getAllNomination();
   return (

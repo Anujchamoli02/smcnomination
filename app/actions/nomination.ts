@@ -1,6 +1,7 @@
 "use server";
 
 import prisma from "@/lib/prisma";
+import { revalidatePath } from "next/cache";
 
 export async function submitNomination(data: {
   from: string;
@@ -22,6 +23,7 @@ export async function submitNomination(data: {
       },
     });
 
+    revalidatePath("/dashboard");
     return { success: true, nomination };
   } catch (error) {
     console.error("Failed to submit nomination:", error);
