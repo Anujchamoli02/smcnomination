@@ -1,0 +1,29 @@
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "postgresql"
+  url      = env("DATABASE_URL")
+}
+
+model User {
+  id        String   @id @default(uuid())
+  userId    String   @unique
+  name      String?
+  email     String?  @unique
+  password  String
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+}
+
+model Nomination {
+  id           String   @id @default(uuid())
+  fromName     String
+  toName       String
+  category     String
+  achievements String
+  impact       String
+  rating       Int
+  createdAt    DateTime @default(now())
+}
